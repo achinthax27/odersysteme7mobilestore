@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>E7 Mobile</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#000000,#111827,#001f3f);
+    color:white;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:450px;
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:25px;
+    padding:30px 25px;
+    text-align:center;
+    box-shadow:0 0 30px rgba(0,100,255,0.15);
+}
+
+.logo{
+    font-size:40px;
+    font-weight:bold;
+    color:#00aaff;
+    margin-bottom:10px;
+}
+
+h1{
+    font-size:27px;
+    margin-bottom:15px;
+}
+
+.subtitle{
+    color:#bdbdbd;
+    margin-bottom:30px;
+}
+
+button{
+    width:100%;
+    padding:17px;
+    margin-top:15px;
+    border:none;
+    border-radius:15px;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.shop{
+    background:#008cff;
+    color:white;
+}
+
+.delivery{
+    background:#00c853;
+    color:white;
+}
+
+button:hover{
+    transform:scale(1.03);
+    opacity:0.9;
+}
+
+input,textarea{
+    width:100%;
+    padding:15px;
+    margin-top:15px;
+    border-radius:12px;
+    border:1px solid #444;
+    outline:none;
+    background:#111827;
+    color:white;
+    font-size:16px;
+}
+
+input::placeholder,
+textarea::placeholder{
+    color:#aaa;
+}
+
+.order{
+    background:#008cff;
+    color:white;
+}
+
+.back{
+    background:#333;
+    color:white;
+}
+
+.page{
+    display:none;
+}
+
+#loading{
+    display:none;
+    margin-top:20px;
+}
+
+.loader{
+    width:45px;
+    height:45px;
+    border:5px solid #333;
+    border-top:5px solid #00aaff;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+    margin:20px auto;
+}
+
+@keyframes spin{
+    100%{
+        transform:rotate(360deg);
+    }
+}
+
+.footer{
+    color:#777;
+    font-size:12px;
+    margin-top:25px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- HOME PAGE -->
+
+<div id="home">
+
+<div class="logo">E7 MOBILE</div>
+
+<h1>WELCOME TO E7 MOBILE</h1>
+
+<p class="subtitle">
+Choose your preferred buying option
+</p>
+
+<button class="shop" onclick="shopLink()">
+🛒 SHOP COME AND BUY
+</button>
+
+<button class="delivery" onclick="openOrder()">
+📦 PAYMENT AFTER DELIVERY
+</button>
+
+</div>
+
+
+<!-- ORDER PAGE -->
+
+<div id="orderPage" class="page">
+
+<div class="logo">E7 MOBILE</div>
+
+<h1>ORDER DETAILS</h1>
+
+<p class="subtitle">
+Please enter your details correctly
+</p>
+
+<form id="orderForm">
+
+<input type="text" id="name"
+placeholder="👤 Full Name" required>
+
+<textarea id="address"
+placeholder="🏠 Full Address"
+rows="3" required></textarea>
+
+<input type="tel" id="phone"
+placeholder="📞 Phone Number" required>
+
+<input type="text" id="town"
+placeholder="🌆 Town Name" required>
+
+<button type="submit" class="order">
+🚀 ORDER NOW
+</button>
+
+</form>
+
+<button class="back" onclick="goHome()">
+⬅ BACK
+</button>
+
+<div id="loading">
+
+<div class="loader"></div>
+
+<h3>Sending Your Order...</h3>
+
+<p>Please wait</p>
+
+</div>
+
+</div>
+
+<div class="footer">
+© E7 Mobile Kilinochchi
+</div>
+
+</div>
+
+<script>
+
+function shopLink(){
+
+window.location.href =
+"https://share.google/FVXfVbf1vjxznngiC";
+
+}
+
+function openOrder(){
+
+document.getElementById("home").style.display="none";
+
+document.getElementById("orderPage").style.display="block";
+
+}
+
+function goHome(){
+
+document.getElementById("orderPage").style.display="none";
+
+document.getElementById("home").style.display="block";
+
+}
+
+document.getElementById("orderForm").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+document.getElementById("orderForm").style.display="none";
+
+document.getElementById("loading").style.display="block";
+
+let name = document.getElementById("name").value;
+
+let address = document.getElementById("address").value;
+
+let phone = document.getElementById("phone").value;
+
+let town = document.getElementById("town").value;
+
+let message =
+"*E7 MOBILE - NEW ORDER*%0A%0A"+
+"👤 Name: "+encodeURIComponent(name)+"%0A"+
+"🏠 Address: "+encodeURIComponent(address)+"%0A"+
+"📞 Phone: "+encodeURIComponent(phone)+"%0A"+
+"🌆 Town: "+encodeURIComponent(town);
+
+setTimeout(function(){
+
+window.location.href =
+"https://wa.me/94773624525?text="+message;
+
+},2000);
+
+});
+
+</script>
+
+</body>
+</html>
